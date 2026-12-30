@@ -29,14 +29,21 @@ export function About() {
           data-clip
           className="grid-lines border border-paper/20 p-6 md:col-span-4"
         >
-          <img
+          <>{<img
             src={profile.portrait}
             alt="Portrait of Theo"
             loading="lazy"
             width="400"
             height="440"
-            className="w-full"
-          />
+            className="portrait-dark w-full"
+          />}<img
+            src="/portrait-light.svg"
+            alt="Portrait of Theo"
+            loading="lazy"
+            width="400"
+            height="440"
+            className="portrait-light w-full"
+          /></>
           <p className="mt-4 font-display text-2xl">{profile.name}</p>
           <p className="text-mute">{profile.title}</p>
           <div className="mt-6 border-t border-paper/15 pt-4">

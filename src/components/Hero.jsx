@@ -11,7 +11,7 @@ function IdCard() {
     <div aria-hidden data-parallax="-25" className="absolute -left-6 top-10 size-24 rounded-full border border-ice/60 md:-left-12"/>
     <motion.article aria-label="Kartu identitas" onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0) }} style={{ rotateX: rx, rotateY: ry }} className="card relative rounded-3xl p-5">
       <div aria-hidden className="mx-auto mb-4 h-2 w-16 rounded-full bg-ink shadow-inner"/>
-      <img src={profile.portrait} alt={`Potret ${profile.name}`} width="400" height="440" className="aspect-[3/2] w-full rounded-xl object-cover"/>
+      <>{<img src={profile.portrait} alt={`Potret ${profile.name}`} width="400" height="440" className="portrait-dark aspect-[3/2] w-full rounded-xl object-cover"/>}<img src="/portrait-light.svg" alt={`Potret ${profile.name}`} width="400" height="440" className="portrait-light aspect-[3/2] w-full rounded-xl object-cover"/></>
       <h2 className="mt-4 text-2xl font-semibold break-words">{profile.name}</h2>
       <p className="text-ice">{profile.title}</p>
       <p className="mt-3 flex items-center gap-2 text-sm text-mute"><MapPin size={15}/>{profile.location}</p>

@@ -274,3 +274,17 @@ html[data-theme="light"] .wa-outgoing * {
 html[data-theme="light"] #bots [class*="text-[#D4A017]"] {
   color: #ff3030 !important;
 }
+
+
+/* THEME-BASED PORTRAIT */
+.portrait-light {
+  display: none !important;
+}
+
+html[data-theme="light"] .portrait-dark {
+  display: none !important;
+}
+
+html[data-theme="light"] .portrait-light {
+  display: block !important;
+}
