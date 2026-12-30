@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowUpRight, X } from 'lucide-react'
 import { projects, process, profile, disciplines } from '../data'
 import { Title, Button } from './ui'
@@ -72,6 +73,7 @@ const flat = e => {
 export function Showcase() {
   const [p, setP] = useState(null)
   const [filter, setFilter] = useState('All')
+  const [active, setActive] = useState(0)
 
   const categories = [
     'All',
@@ -87,6 +89,12 @@ export function Showcase() {
 
   const open = x => setP(x.id)
   const close = () => setP(null)
+
+  const move = direction => {
+    setActive(current =>
+      Math.max(0, Math.min(filtered.length - 1, current + direction))
+    )
+  }
 
   return (
     <section aria-label="Creative works" className="wrap py-16">
@@ -104,9 +112,12 @@ export function Showcase() {
           {categories.map(c => (
             <button
               key={c}
-              onClick={() => setFilter(c)}
+              onClick={() => {
+                setFilter(c)
+                setActive(0)
+              }}
               aria-pressed={filter === c}
-              className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+              className={`work-filter rounded-full border px-4 py-2 text-sm transition-colors ${
                 filter === c
                   ? 'border-ice bg-ice text-ink'
                   : 'border-paper/20 text-paper/70 hover:border-paper/60'
@@ -119,90 +130,117 @@ export function Showcase() {
       </div>
 
       {filtered.length ? (
-        <ol className="grid gap-x-6 gap-y-16 md:grid-cols-12 lg:gap-x-8 lg:gap-y-24">
-          {filtered.map((x, i) => (
-            <li
-              key={x.id}
-              className={`min-w-0 ${
-                ['md:col-span-12', 'md:col-span-7', 'md:col-span-5',
-                  'md:col-span-5', 'md:col-span-7'][i % 5]
-              }`}
-            >
-              <button
-                onClick={() => open(x)}
-                onPointerMove={tilt}
-                onPointerLeave={flat}
-                data-cursor="Explore"
-                aria-haspopup="dialog"
-                className="group flex h-full w-full flex-col text-left"
-              >
-                <div data-clip>
-                  <div
-                    className={`tilt relative overflow-hidden rounded-2xl border border-paper/15 ${
-                      i % 5
-                        ? 'aspect-[4/3] md:aspect-auto md:h-[clamp(16rem,30vw,28rem)]'
-                        : 'aspect-[4/3] md:aspect-[21/9]'
-                    }`}
+        <>
+          <div className="relative overflow-hidden rounded-[2rem] border border-paper/15 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_40px_-28px_rgba(0,0,0,0.55)]">
+            
+            
+
+            <div className="relative flex h-[clamp(22rem,65vw,38rem)] items-center justify-center">
+              {filtered.map((x, i) => {
+                const offset = i - active
+                const distance = Math.abs(offset)
+                const visible = distance <= 2
+
+                return (
+                  <motion.div
+                    key={x.id}
+                    className="absolute left-1/2 top-1/2 w-[78%] max-w-3xl"
+                    initial={false}
+                    animate={{
+                      x: `calc(-50% + ${offset * 74}%)`,
+                      y: '-50%',
+                      scale: distance === 0 ? 1 : distance === 1 ? 0.78 : 0.58,
+                      opacity: visible ? (distance === 0 ? 1 : distance === 1 ? 0.55 : 0.22) : 0,
+                      filter: distance === 0 ? 'brightness(1)' : `brightness(${distance === 1 ? 0.65 : 0.4})`,
+                      zIndex: 10 - distance,
+                    }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 170,
+                      damping: 26,
+                      mass: 0.8,
+                    }}
+                    style={{ pointerEvents: visible ? 'auto' : 'none' }}
                   >
-                    <img
-                      src={x.img}
-                      alt={x.alt || x.name}
-                      loading="eager"
-                      width="1600"
-                      height="900"
-                      className="absolute inset-0 size-full object-cover transition-[scale] duration-700 group-hover:scale-105"
-                    />
-                    <span aria-hidden className="shine absolute inset-0" />
-                    <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1 text-sm font-semibold text-ice">
-                      {num(i)}
-                    </span>
-                  </div>
-                </div>
+                    <button
+                      type="button"
+                      onClick={() => distance === 0 ? open(x) : setActive(i)}
+                      data-cursor="Explore"
+                      aria-label={distance === 0 ? `Open ${x.name} details` : `Focus ${x.name}`}
+                      className="group block w-full text-left"
+                    >
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-paper/15 shadow-2xl md:aspect-[16/10]">
+                        <img
+                          src={x.img}
+                          alt={x.alt || x.name}
+                          loading={distance <= 1 ? 'eager' : 'lazy'}
+                          draggable="false"
+                          className="size-full select-none object-cover"
+                        />
+                        <span aria-hidden className="shine absolute inset-0" />
+                        <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1 text-sm font-semibold text-ice">
+                          {num(i)}
+                        </span>
+                      </div>
 
-                <div data-reveal className="mt-5 flex flex-1 flex-col">
-                  <span className="flex justify-between gap-4 text-sm text-mute">
-                    <span>{x.cat}</span>
-                    <span>{x.year}</span>
-                  </span>
+                      <div className="mt-5 flex items-end justify-between gap-4">
+                        <div>
+                          <p className="text-sm text-mute">{x.cat} {x.year ? `/ ${x.year}` : ''}</p>
+                          <h3 className="mt-2 text-2xl font-bold tracking-tight md:text-4xl">
+                            {x.name}
+                          </h3>
+                        </div>
+                        <ArrowUpRight className="mb-1 shrink-0 text-ice" />
+                      </div>
+                    </button>
+                  </motion.div>
+                )
+              })}
+            </div>
+          </div>
+          <div className="mt-6 flex items-center justify-between gap-4 border-t border-paper/15 pt-6">
+            <button
+              type="button"
+              onClick={() => move(-1)}
+              disabled={active === 0}
+              className="rounded-full border border-paper/20 px-5 py-3 text-sm transition-colors hover:border-ice disabled:opacity-30"
+            >
+              Previous
+            </button>
 
-                  <span className="mt-2 flex items-start justify-between gap-4 border-b border-paper/15 pb-4">
-                    <span className="break-words text-3xl font-bold tracking-[-.02em] lg:text-4xl">
-                      {x.name}
-                    </span>
-                    <ArrowUpRight className="mt-1 shrink-0 transition-transform duration-500 group-hover:rotate-45 group-hover:text-ice" />
-                  </span>
+            <p className="text-sm tabular-nums text-mute">
+              {String(active + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
+            </p>
 
-                  <span className="mt-4 max-w-xl text-paper/75">
-                    {x.desc}
-                  </span>
+            <button
+              type="button"
+              onClick={() => move(1)}
+              disabled={active === filtered.length - 1}
+              className="rounded-full border border-paper/20 px-5 py-3 text-sm transition-colors hover:border-ice disabled:opacity-30"
+            >
+              Next
+            </button>
+          </div>
 
-                  <span className="mt-2 text-sm text-ice">
-                    {(x.tech || []).join(', ')}
-                  </span>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ol>
+          <p className="mt-4 text-center text-xs tracking-wide text-mute">
+            Select an artwork to explore · Use the arrows to navigate
+          </p>
+        </>
       ) : (
         <div className="relative overflow-hidden border-y border-paper/15 py-24 md:py-36">
           <span aria-hidden className="absolute right-0 top-0 font-display text-[12rem] font-bold leading-none text-paper/[.025]">
             00
           </span>
-
           <p className="text-xs uppercase tracking-[.25em] text-ice">
             Archive / In progress
           </p>
-
           <h3 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-tight md:text-6xl">
             Every work has a story waiting to be seen.
           </h3>
-
           <p className="mt-6 max-w-md text-lg text-mute">
             Arsip ini sedang dipersiapkan. Karya dan eksplorasi visual akan
             hadir di sini seiring perjalanan kreatif yang terus berkembang.
           </p>
-
           <div className="mt-10 font-display text-7xl font-bold tracking-tight text-paper/10 md:text-9xl">
             COMING INTO FORM.
           </div>
@@ -226,15 +264,12 @@ export function Showcase() {
             >
               <X />
             </button>
-
             <p className="font-display text-2xl">{d.year}</p>
             <h2 id="detail" className="break-words text-5xl font-semibold md:text-7xl">
               {d.name}
             </h2>
-
             <p className="mt-2">{d.cat}</p>
             <img src={d.img} alt={d.alt || d.name} className="my-8 w-full" />
-
             {[
               ['Overview', d.desc],
               ['Role', d.role],
@@ -252,7 +287,6 @@ export function Showcase() {
                   <p>{v}</p>
                 </div>
               ))}
-
             {d.live && (
               <div className="mt-6">
                 <Button href={d.live} target="_blank" rel="noreferrer">
@@ -266,7 +300,6 @@ export function Showcase() {
     </section>
   )
 }
-
 export function Process() {
   return (
     <section aria-labelledby="process" className="bg-paper py-28 text-ink">
@@ -277,12 +310,12 @@ export function Process() {
 
         <h2 id="process" className="h2">Creative process</h2>
 
-        <ol className="mt-14">
+        <ol className="mt-14 md:-ml-4">
           {process.map(([t, desc, out], i) => (
             <li
               key={t}
               style={{ top: `${5 + i * 3.5}rem` }}
-              className={`sticky grid min-h-56 content-start gap-4 border-t border-ink px-4 py-5 md:grid-cols-[1fr_2fr_2fr] ${
+              className={`sticky grid min-h-56 content-start gap-4 border-t border-ink px-4 py-5 md:px-0 md:grid-cols-[4rem_2fr_2fr] ${
                 i % 2 ? 'bg-ice' : 'bg-paper'
               }`}
             >
