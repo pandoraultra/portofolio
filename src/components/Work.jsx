@@ -336,7 +336,44 @@ export function Process() {
 }
 
 export function Contact() {
-  const hasEmail = Boolean(profile.email)
+  const contacts = [
+    {
+      name: 'Gmail',
+      value: 'theomadrazo24@gmail.com',
+      href: 'mailto:theomadrazo24@gmail.com',
+      icon: 'gmail',
+    },
+    {
+      name: 'GitHub',
+      value: 'pandoraultra',
+      href: 'https://github.com/pandoraultra',
+      icon: 'github',
+    },
+    {
+      name: 'Instagram',
+      value: '@theohighh',
+      href: 'https://instagram.com/theohighh',
+      icon: 'instagram',
+    },
+    {
+      name: 'WhatsApp',
+      value: '+62 823-2071-9881',
+      href: 'https://wa.me/6282320719881',
+      icon: 'whatsapp',
+    },
+    {
+      name: 'Telegram',
+      value: '@theohighh',
+      href: 'https://t.me/theohighh',
+      icon: 'telegram',
+    },
+    {
+      name: 'TikTok',
+      value: '@theohighh',
+      href: 'https://tiktok.com/@theohighh',
+      icon: 'tiktok',
+    },
+  ]
 
   return (
     <section id="contact" className="pt-32">
@@ -349,36 +386,37 @@ export function Contact() {
           Have an idea? Let's create.
         </Title>
 
-        <p data-reveal className="mt-10 max-w-lg text-xl text-paper/80 md:ml-[40%]">
+        <p data-reveal className="mt-10 max-w-lg text-xl text-paper/80">
           Punya gagasan atau proyek kreatif yang ingin diwujudkan? Aku terbuka
           untuk mengenal ide dan kemungkinan kolaborasi baru.
         </p>
 
-        {hasEmail ? (
-          <a
-            href={`mailto:${profile.email}`}
-            className="group mt-16 flex items-center justify-between gap-4 border-y border-paper/25 py-8 transition-colors hover:bg-ice hover:text-ink"
-          >
-            <span className="min-w-0 break-all font-display text-[clamp(1.75rem,6vw,5rem)]">
-              {profile.email}
-            </span>
-            <ArrowUpRight className="size-10 shrink-0 transition-transform group-hover:rotate-45 md:size-20" />
-          </a>
-        ) : (
-          <div className="mt-16 border-y border-paper/25 py-8">
-            <p className="font-display text-3xl text-mute md:text-5xl">
-              Contact details coming soon.
-            </p>
-          </div>
-        )}
-
-        {hasEmail && (
-          <div className="mt-8">
-            <Button href={`mailto:${profile.email}?subject=Creative%20Inquiry`}>
-              Start a conversation <ArrowUpRight size={18} />
-            </Button>
-          </div>
-        )}
+        <div className="mt-16 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {contacts.map((contact, index) => (
+            <a
+              key={contact.name}
+              href={contact.href}
+              target={contact.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel={contact.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+              className="group flex min-w-0 items-center gap-5 border border-paper/15 p-5 transition-all duration-300 hover:border-ice hover:bg-ice hover:text-ink"
+            >
+              <img
+                src={`https://cdn.simpleicons.org/${contact.icon}/D4A017`}
+                alt=""
+                className="size-7 shrink-0 transition-all group-hover:brightness-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs uppercase tracking-[.18em] text-mute transition-colors group-hover:text-ink/60">
+                  {contact.name}
+                </p>
+                <p className="mt-1 break-all font-display text-lg font-semibold">
+                  {contact.value}
+                </p>
+              </div>
+              <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:rotate-45" />
+            </a>
+          ))}
+        </div>
 
         <footer className="mt-24 flex flex-wrap items-end justify-between gap-4 border-t border-paper/15 py-10 pr-16">
           <p className="font-display text-4xl font-semibold">{profile.name}</p>
