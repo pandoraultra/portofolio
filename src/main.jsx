@@ -1,48 +1,8 @@
-import React, { Component } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
+import { BrowserRouter } from 'react-router-dom'
 import App from './App'
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
+import '@fontsource-variable/instrument-sans'
 import './index.css'
-
-class ErrorBoundary extends Component {
-  constructor(props) {
-    super(props)
-    this.state = { error: null }
-  }
-
-  static getDerivedStateFromError(error) {
-    return { error }
-  }
-
-  componentDidCatch(error, info) {
-    console.error('React Error:', error, info)
-  }
-
-  render() {
-    if (this.state.error) {
-      return (
-        <pre style={{
-          background: '#160000',
-          color: '#ff7777',
-          padding: '20px',
-          whiteSpace: 'pre-wrap',
-          overflowWrap: 'anywhere',
-          fontSize: '14px'
-        }}>
-          REACT ERROR:{'\n\n'}
-          {this.state.error.stack || this.state.error.message}
-        </pre>
-      )
-    }
-
-    return this.props.children
-  }
-}
-
-createRoot(document.getElementById('root')).render(
-  <ErrorBoundary>
-    <MotionConfig reducedMotion="user">
-      <App />
-    </MotionConfig>
-  </ErrorBoundary>
-)
+createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user"><BrowserRouter future={{ v7_startTransition: false, v7_relativeSplatPath: true }}><App/></BrowserRouter></MotionConfig>)
