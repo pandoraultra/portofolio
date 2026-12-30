@@ -9,7 +9,6 @@ export const profile = {
   id: '',
   email: '',
   portrait: '/portrait.svg',
-  intro: 'I turn ideas into visual identities.',
   statement: 'Aku harus punya kendali penuh atas keinginanku.',
 }
 

@@ -288,3 +288,16 @@ html[data-theme="light"] .portrait-dark {
 html[data-theme="light"] .portrait-light {
   display: block !important;
 }
+
+/* CONTACT ICONS — THEME SWITCH */
+.contact-icon-light {
+  display: none;
+}
+
+html[data-theme="light"] .contact-icon-dark {
+  display: none;
+}
+
+html[data-theme="light"] .contact-icon-light {
+  display: block;
+}

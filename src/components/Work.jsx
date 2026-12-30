@@ -392,28 +392,27 @@ export function Contact() {
         </p>
 
         <div className="mt-16 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {contacts.map((contact, index) => (
+          {contacts.map((contact) => (
             <a
               key={contact.name}
               href={contact.href}
               target={contact.href.startsWith('mailto:') ? undefined : '_blank'}
               rel={contact.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-              className="group flex min-w-0 items-center gap-5 border border-paper/15 p-5 transition-all duration-300 hover:border-ice hover:bg-ice hover:text-ink"
+              className="group flex min-w-0 flex-col items-center justify-center gap-3 border border-paper/15 px-5 py-8 text-center transition-all duration-300 hover:border-ice hover:bg-ice hover:text-ink"
             >
               <img
                 src={`https://cdn.simpleicons.org/${contact.icon}/D4A017`}
                 alt=""
-                className="size-7 shrink-0 transition-all group-hover:brightness-0"
+                className="contact-icon-dark size-8 shrink-0 transition-all group-hover:brightness-0"
               />
-              <div className="min-w-0 flex-1">
-                <p className="text-xs uppercase tracking-[.18em] text-mute transition-colors group-hover:text-ink/60">
-                  {contact.name}
-                </p>
-                <p className="mt-1 break-all font-display text-lg font-semibold">
-                  {contact.value}
-                </p>
-              </div>
-              <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:rotate-45" />
+              <img
+                src={`https://cdn.simpleicons.org/${contact.icon}/FF3030`}
+                alt=""
+                className="contact-icon-light size-8 shrink-0 transition-all group-hover:brightness-0"
+              />
+              <span className="font-display text-lg font-semibold text-ice transition-colors group-hover:text-ink">
+                {contact.name}
+              </span>
             </a>
           ))}
         </div>

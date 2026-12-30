@@ -37,8 +37,7 @@ export default function Hero({ ready }) {
         <motion.p variants={item} className="mb-4 text-lg text-mute">Halo, selamat datang. Saya</motion.p>
         <h1 aria-label={profile.name} className="text-[clamp(3.25rem,8vw,7.5rem)] font-bold leading-[.98] tracking-[-.03em]">{profile.name.split(' ').map((w, i) => <span key={i} aria-hidden className="block overflow-hidden pb-[.18em] -mb-[.1em] break-words"><motion.span variants={word} className="block">{w}</motion.span></span>)}</h1>
         <motion.p variants={item} className="mt-6 text-2xl font-semibold text-ice">{profile.title}</motion.p>
-        <motion.p variants={item} className="mt-3 max-w-md text-lg text-paper/75">{profile.intro}</motion.p>
-        <motion.div variants={item} className="mt-8 flex flex-wrap gap-3"><Button to="/work">Explore my work <ArrowUpRight size={18}/></Button><Button to="/#about" ghost>About me</Button></motion.div>
+<motion.div variants={item} className="mt-8 flex flex-wrap gap-3"><Button to="/work">Explore my work <ArrowUpRight size={18}/></Button><Button to="/#about" ghost>About me</Button></motion.div>
       </motion.div>
       <motion.div className="md:col-span-5 lg:col-span-4 lg:col-start-9" initial={{ opacity: 0, y: 50, rotate: 3 }} animate={ready ? { opacity: 1, y: 0, rotate: 0 } : {}} transition={{ delay: .45, duration: 1, ease }}><IdCard/></motion.div>
     </div>
