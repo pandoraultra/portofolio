@@ -15,9 +15,9 @@ function IdCard() {
       <h2 className="mt-4 text-2xl font-semibold break-words">{profile.name}</h2>
       <p className="text-ice">{profile.title}</p>
       <p className="mt-3 flex items-center gap-2 text-sm text-mute"><MapPin size={15}/>{profile.location}</p>
-      <p className="mt-1 flex items-center gap-2 text-sm"><span className="size-2 rounded-full bg-ice"/>{profile.status}</p>
+      <p className="mt-1 flex items-center gap-2 text-sm">{profile.status}</p>
       <p className="my-4 border-y border-paper/15 py-3 font-display text-lg leading-snug">{profile.statement}</p>
-      <div className="flex items-end justify-between gap-3"><Socials/><div className="text-right text-xs text-mute"><div aria-hidden className="barcode mb-1 ml-auto h-6 w-20"/>{profile.id}</div></div>
+      <div className="flex items-end justify-between gap-3"><Socials/><div className="text-right text-xs text-mute">{profile.id}</div></div>
     </motion.article>
   </div>
 }
@@ -29,7 +29,7 @@ export default function Hero({ ready }) {
   const mx = useMotionValue(-999), my = useMotionValue(-999), x = useSpring(mx, { stiffness: 60, damping: 20 }), y = useSpring(my, { stiffness: 60, damping: 20 })
   const light = e => { if (e.pointerType !== 'mouse') return; const r = e.currentTarget.getBoundingClientRect(); mx.set(e.clientX - r.x - 300); my.set(e.clientY - r.y - 300) }
   return <section id="home" onPointerMove={light} className="relative flex flex-col overflow-hidden pt-24 md:min-h-[min(100svh,56rem)]">
-    <motion.div aria-hidden style={{ x, y }} className="pointer-events-none absolute left-0 top-0 size-[600px] rounded-full bg-[radial-gradient(circle,#93a4ff1f,transparent_65%)]"/>
+    <motion.div aria-hidden style={{ x, y }} className="pointer-events-none absolute left-0 top-0 size-[600px] rounded-full bg-[radial-gradient(circle,#D4A0171f,transparent_65%)]"/>
     <div aria-hidden data-parallax="18" className="pointer-events-none absolute -right-48 top-10 size-[44rem] max-md:opacity-40"><div className="orbit size-full rounded-full border border-dashed border-ice/25"/><div className="orbit absolute inset-24 rounded-full border border-paper/10 border-t-ice/70 [animation-direction:reverse]"/></div>
     <div className="wrap relative grid w-full flex-1 content-center items-center gap-12 py-6 md:grid-cols-12 md:gap-8">
       <motion.div initial="hidden" animate={ready ? 'show' : 'hidden'} transition={{ staggerChildren: .1, delayChildren: .25 }} className="min-w-0 md:col-span-7">

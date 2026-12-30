@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ImagePlus } from 'lucide-react'
+import { ArrowLeft, CheckCheck, ImagePlus, Mic, MoreVertical, Paperclip, Phone, Smile, UserRound, Video } from 'lucide-react'
 import { timeline, pandora, evolution, activities, archive } from './botData'
 import { profile } from './data'
 import { Chapter, Reveal } from './components/Chapter'
@@ -73,15 +73,52 @@ export default function BotSpace({ ready }) {
             </motion.p>
           </div>
 
-          <div aria-hidden className="grid gap-3 md:col-span-4">
-            <motion.p variants={rise} className="justify-self-end rounded-2xl rounded-br-sm bg-[#93a4ff] px-5 py-3 font-semibold">
-              .menu
-            </motion.p>
-            <motion.p variants={rise} className="justify-self-start rounded-2xl rounded-bl-sm bg-ink px-5 py-4 text-paper">
-              Pandora is here, what's up?
-            </motion.p>
-          </div>
-        </motion.section>
+          <div aria-hidden className="md:col-span-4">
+            <div className="frame mx-auto md:ml-auto md:mr-0 flex aspect-[5/7] w-full max-w-[230px] flex-col overflow-hidden rounded-[1.35rem] border border-black/10 bg-[#e9e5da] p-0 shadow-[0_16px_30px_-20px_rgba(0,0,0,.55)]">
+
+              <header className="flex items-center gap-2 wa-header bg-black px-3 py-3 text-white">
+                <ArrowLeft size={13} />
+                <div className="grid size-7 shrink-0 place-items-center rounded-full bg-white/20">
+                  <UserRound size={15} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[10px] font-semibold leading-tight">Pandora Ultra</p>
+                  <p className="mt-0.5 text-[8px] leading-tight text-white/70">online</p>
+                </div>
+                <Video size={13} />
+                <Phone size={13} />
+                <MoreVertical size={13} />
+              </header>
+
+              <div className="flex min-h-0 flex-1 flex-col justify-end gap-3 bg-[#e9e5da] p-2.5">
+                <span className="self-center rounded-full bg-white/70 px-2.5 py-1 text-[7px] uppercase tracking-wider text-[#777] shadow-sm">
+                  Today
+                </span>
+
+                <motion.div variants={rise} className="flex max-w-[78%] flex-col self-end rounded-xl rounded-br-sm wa-outgoing bg-black text-white px-2.5 py-2 text-[#243329] shadow-sm">
+                  <span className="text-[9px] font-medium">.menu</span>
+                  <span className="mt-1 flex items-center justify-end gap-1 text-[7px] text-[#718078]">
+                    03:11 <CheckCheck size={10} className="text-[#53a6c0}" />
+                  </span>
+                </motion.div>
+
+                <motion.div variants={rise} className="flex max-w-[90%] flex-col self-start rounded-xl rounded-bl-sm bg-white px-2.5 py-2 text-[#252525] shadow-sm">
+                  <span className="text-[9px] leading-relaxed">Pandora is here, what's up?</span>
+                  <span className="mt-1 self-end text-[7px] text-[#999]">03:11</span>
+                </motion.div>
+              </div>
+
+              <footer className="flex items-center gap-2 bg-[#f7f7f7] px-2 py-2">
+                <Smile size={14} className="shrink-0 text-[#777]" />
+                <div className="flex min-w-0 flex-1 items-center rounded-full bg-white px-3 py-2 text-[8px] text-[#aaa] shadow-inner">
+                  Message
+                </div>
+                <Paperclip size={13} className="shrink-0 text-[#777]" />
+                <Mic size={14} className="shrink-0 text-[#777]" />
+              </footer>
+
+            </div>
+          </div></motion.section>
       </Chapter>
 
       {/* PANDORA IDENTITY */}
@@ -107,7 +144,7 @@ export default function BotSpace({ ready }) {
       <Chapter no="03" label="Origin story" tone="white">
         <section aria-labelledby="journey" className="wrap pb-24">
           <Reveal>
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#3446b0]">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#D4A017]">
               Where it started
             </p>
             <h2 id="journey" className={title}>Curiosity became a journey.</h2>
@@ -121,7 +158,7 @@ export default function BotSpace({ ready }) {
                 key={item.title}
                 className="grid gap-3 border-t border-ink/20 py-9 md:grid-cols-12"
               >
-                <p className="font-semibold text-[#3446b0] md:col-span-3">
+                <p className="font-semibold text-[#D4A017] md:col-span-3">
                   {item.year}
                 </p>
                 <h3 className="text-2xl md:col-span-4 md:text-3xl">
@@ -140,7 +177,7 @@ export default function BotSpace({ ready }) {
       <Chapter no="04" label="Project evolution" tone="paper">
         <section aria-labelledby="evolution" className="wrap pb-24">
           <Reveal>
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#3446b0]">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#D4A017]">
               From a simple script
             </p>
             <h2 id="evolution" className={title}>Four stages of evolution.</h2>
@@ -154,7 +191,7 @@ export default function BotSpace({ ready }) {
                 key={item.title}
                 className="border-t border-ink/30 pt-6"
               >
-                <p className="text-sm font-semibold uppercase tracking-[.15em] text-[#3446b0]">
+                <p className="text-sm font-semibold uppercase tracking-[.15em] text-[#D4A017]">
                   Stage {String(i + 1).padStart(2, '0')}
                 </p>
                 <h3 className="mt-5 text-2xl font-semibold md:text-3xl">
@@ -176,7 +213,7 @@ export default function BotSpace({ ready }) {
       <Chapter no="05" label="Digital activities" tone="white">
         <section aria-labelledby="activities" className="wrap grid gap-12 pb-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#3446b0]">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#D4A017]">
               Beyond Pandora
             </p>
             <h2 id="activities" className={`${title} lg:sticky lg:top-28`}>
@@ -193,7 +230,7 @@ export default function BotSpace({ ready }) {
                 key={item.title}
                 className="grid gap-4 border-t border-ink/20 py-8 sm:grid-cols-12"
               >
-                <p className="text-sm font-semibold text-[#3446b0] sm:col-span-1">
+                <p className="text-sm font-semibold text-[#D4A017] sm:col-span-1">
                   {String(i + 1).padStart(2, '0')}
                 </p>
                 <h3 className="text-2xl sm:col-span-4">{item.title}</h3>
@@ -210,7 +247,7 @@ export default function BotSpace({ ready }) {
       <Chapter no="06" label="Community archive" tone="stone">
         <section aria-labelledby="community" className="wrap pb-24">
           <Reveal>
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#3446b0]">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[.2em] text-[#D4A017]">
               The people behind the journey
             </p>
             <h2 id="community" className={title}>More than just a project.</h2>
@@ -240,7 +277,7 @@ export default function BotSpace({ ready }) {
       {/* REFLECTION */}
       <Chapter no="07" label="Still evolving" tone="paper">
         <Reveal as="section" kind="calm" className="wrap pt-20 pb-40">
-          <p className="mb-6 text-sm font-semibold uppercase tracking-[.2em] text-[#3446b0]">
+          <p className="mb-6 text-sm font-semibold uppercase tracking-[.2em] text-[#D4A017]">
             To be continued
           </p>
 
